@@ -1,0 +1,61 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: yishan-canteen
+  profiles:
+    # h2（默认）：内存数据库，零配置即可启动体验，适合演示与评审
+    # mysql：连接本机 MySQL（需先导入 db/yishan_canteen.sql 并设置 MYSQL_PASSWORD）
+    active: h2
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 业务自定义配置
+yishan:
+  jwt:
+    # 演示用默认密钥；部署时请通过环境变量 YISHAN_JWT_SECRET 注入不少于 32 字节的随机密钥
+    secret: ${YISHAN_JWT_SECRET:yishan-canteen-demo-secret-change-me-in-production-2026}
+    expire-hours: 12
+    header: Authorization
+    prefix: "Bearer "
+  subsidy:
+    # 各补贴类型每餐可抵扣的最高金额（元）
+    class-a-amount: 6.00
+    class-b-amount: 4.00
+  delivery:
+    # 送餐上门配送费（元），堂食自取不收取
+    fee: 2.00
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+logging:
+  level:
+    com.yishan.canteen: info

@@ -1,0 +1,224 @@
+/* ===================================================================
+   颐膳 · 全局样式
+   设计基调：暖橘 + 米白，圆角柔和，字距舒展，兼顾长者阅读习惯
+   =================================================================== */
+
+:root {
+  --ys-primary: #d9643a;
+  --ys-primary-dark: #c0532c;
+  --ys-primary-soft: #fbe9e1;
+  --ys-primary-ghost: #fdf3ee;
+  --ys-accent: #2e7d5b;
+  --ys-accent-soft: #e6f4ee;
+  --ys-warn: #e0a428;
+  --ys-danger: #c94f4f;
+
+  --ys-bg: #faf6f1;
+  --ys-surface: #ffffff;
+  --ys-text: #2b2521;
+  --ys-text-2: #6b6058;
+  --ys-text-3: #a2968b;
+  --ys-border: #efe6dc;
+
+  --ys-radius-lg: 20px;
+  --ys-radius: 14px;
+  --ys-radius-sm: 10px;
+  --ys-shadow: 0 10px 30px rgba(122, 82, 52, 0.07);
+  --ys-shadow-sm: 0 4px 14px rgba(122, 82, 52, 0.06);
+
+  /* Element Plus 主题对齐 */
+  --el-color-primary: #d9643a;
+  --el-color-primary-light-3: #e5835f;
+  --el-color-primary-light-5: #eda78d;
+  --el-color-primary-light-7: #f4c8b9;
+  --el-color-primary-light-8: #f8d9ce;
+  --el-color-primary-light-9: #fdf3ee;
+  --el-color-primary-dark-2: #c0532c;
+  --el-border-radius-base: 10px;
+  --el-font-size-base: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ys-text);
+  background: var(--ys-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ys-primary);
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd0c4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9b8a9;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------- 通用容器 ---------------------------- */
+.ys-page {
+  padding: 24px 28px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.page-head h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--ys-text-2);
+  font-size: 14px;
+}
+
+.ys-card {
+  background: var(--ys-surface);
+  border-radius: var(--ys-radius-lg);
+  border: 1px solid var(--ys-border);
+  box-shadow: var(--ys-shadow-sm);
+  padding: 22px 24px;
+}
+
+.ys-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.ys-card-title .sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ys-text-3);
+}
+
+/* ---------------------------- 标签 ---------------------------- */
+.tag-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  background: var(--ys-primary-soft);
+  color: var(--ys-primary-dark);
+  white-space: nowrap;
+}
+
+.tag-note.soft {
+  background: var(--ys-accent-soft);
+  color: var(--ys-accent);
+}
+
+.tag-note.warn {
+  background: #fdf3dd;
+  color: #a8761a;
+}
+
+.tag-note.gray {
+  background: #f2ece6;
+  color: var(--ys-text-2);
+}
+
+/* ---------------------------- 表格微调 ---------------------------- */
+.el-table {
+  --el-table-border-color: var(--ys-border);
+  --el-table-header-bg-color: #fdfaf6;
+  --el-table-header-text-color: var(--ys-text-2);
+  --el-table-row-hover-bg-color: #fdf8f4;
+  border-radius: var(--ys-radius);
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.el-button {
+  font-weight: 500;
+}
+
+.el-dialog {
+  border-radius: var(--ys-radius-lg);
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  margin-right: 0;
+  padding: 20px 24px 0;
+}
+
+.el-dialog__body {
+  padding: 18px 24px;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: var(--ys-radius-sm);
+}
+
+/* ---------------------------- 动画 ---------------------------- */
+@keyframes ys-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: ys-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------------------------- 空状态 ---------------------------- */
+.empty-block {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--ys-text-3);
+  font-size: 14px;
+}
